@@ -1,0 +1,53 @@
+<main class="container mt-4">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
+    <h1 class="h3 mb-0">Мои ссылки</h1>
+    <a class="btn btn-primary" routerLink="/manual-source">Создать ссылку</a>
+  </div>
+
+  <div class="row g-2 mb-3">
+    <div class="col-md-7">
+      <input class="form-control" placeholder="Поиск по названию, автору или тексту ссылки" [(ngModel)]="q">
+    </div>
+
+    <div class="col-md-3">
+      <select class="form-select" [(ngModel)]="type">
+        <option value="">Все типы</option>
+        <option value="book">Книга</option>
+        <option value="journal-article">Статья из журнала</option>
+        <option value="thesis">Диссертация</option>
+        <option value="internet-resource">Интернет-ресурс</option>
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <button class="btn btn-outline-secondary w-100" type="button" (click)="load()">Найти</button>
+    </div>
+  </div>
+
+  @if (error) {
+    <div class="alert alert-warning">{{ error }}</div>
+  }
+
+  @if (loading) {
+    <div class="alert alert-info">Загрузка...</div>
+  } @else if (!references.length && !error) {
+    <div class="alert alert-light border">Пока нет сохранённых ссылок.</div>
+  }
+
+  <div class="list-group">
+    @for (item of references; track item.id) {
+      <article class="list-group-item">
+        <div class="d-flex justify-content-between gap-3">
+          <div>
+            <div class="fw-semibold">{{ item.title }}</div>
+            <div class="small text-muted">{{ item.source_type }} · {{ item.standard }}</div>
+          </div>
+
+          <button class="btn btn-sm btn-outline-danger" type="button" (click)="deleteReference(item.id)">Удалить</button>
+        </div>
+
+        <p class="font-monospace mt-2 mb-0">{{ item.formatted_text }}</p>
+      </article>
+    }
+  </div>
+</main>

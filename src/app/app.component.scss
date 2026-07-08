@@ -1,0 +1,18 @@
+nav {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-left: 1rem;
+}
+
+a.btn {
+  font-size: 0.875rem;
+  text-decoration: none;
+
+  &.active {
+    font-weight: 600;
+    background-color: #0d6efd;
+    color: white;
+    border-color: #0d6efd;
+  }
+}

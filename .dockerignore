@@ -1,0 +1,12 @@
+node_modules
+dist
+.angular
+.git
+.idea
+.vscode
+docx_render_check
+*.docx
+*.pdf
+npm-debug.log
+Dockerfile*
+docker-compose*.yml

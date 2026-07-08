@@ -1,0 +1,56 @@
+<main class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+      <h1 class="h3 mb-3">Создание библиографической ссылки</h1>
+
+      <div class="standard-list mb-4">
+        <label class="form-label fw-semibold">Стандарт оформления</label>
+        <div class="row g-2">
+          @for (standard of standards; track standard.id) {
+            <div class="col-md-6">
+              <button
+                class="btn w-100 text-start standard-option"
+                [class.btn-primary]="selectedStandardId === standard.id"
+                [class.btn-outline-secondary]="selectedStandardId !== standard.id"
+                type="button"
+                (click)="selectStandard(standard.id)"
+              >
+                <span class="d-block fw-semibold">{{ standard.label }}</span>
+                <span class="small">{{ standard.description }}</span>
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="source-dropdown mb-4">
+        <label class="form-label fw-semibold">Тип источника</label>
+        <div class="dropdown">
+          <button
+            class="btn btn-outline-dark dropdown-toggle w-100"
+            type="button"
+            id="sourceDropdown"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            {{ selectedSourceLabel || 'Выберите тип источника' }}
+          </button>
+
+          <ul class="dropdown-menu w-100 shadow-sm rounded-3" aria-labelledby="sourceDropdown">
+            <li *ngFor="let source of sources">
+              <a class="dropdown-item py-2" href="javascript:void(0)" (click)="selectSourceType(source.value)">
+                {{ source.label }}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      @if (selectedSourceType) {
+        <app-dynamic-source-form [sourceType]="selectedSourceType" [standard]="selectedStandardId"></app-dynamic-source-form>
+      } @else {
+        <div class="alert alert-light border">Выберите тип источника, чтобы открыть форму.</div>
+      }
+    </div>
+  </div>
+</main>

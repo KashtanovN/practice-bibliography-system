@@ -1,0 +1,17 @@
+apiVersion: 1
+
+datasources:
+  - name: Practice Bibliography System PostgreSQL
+    type: postgres
+    access: proxy
+    url: postgres:5432
+    user: postgres
+    secureJsonData:
+      password: postgres
+    jsonData:
+      database: practice_bibliography_system
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: false
+    isDefault: true
+    editable: true

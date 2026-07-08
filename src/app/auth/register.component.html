@@ -1,0 +1,36 @@
+<main class="container mt-4 auth-page">
+  <h1 class="h3 mb-3">Регистрация</h1>
+
+  <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="mb-3">
+      <label class="form-label">Имя</label>
+      <input class="form-control" type="text" formControlName="name">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input class="form-control" type="email" formControlName="email">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Пароль</label>
+      <div class="input-group">
+        <input class="form-control" [type]="showPassword ? 'text' : 'password'" formControlName="password">
+        <button class="btn btn-outline-secondary" type="button" (click)="showPassword = !showPassword">
+          {{ showPassword ? 'Скрыть' : 'Показать' }}
+        </button>
+      </div>
+      <small class="text-muted">Минимум 6 символов.</small>
+    </div>
+
+    @if (error) {
+      <div class="alert alert-danger">{{ error }}</div>
+    }
+
+    <button class="btn btn-primary" type="submit" [disabled]="loading">
+      {{ loading ? 'Создание...' : 'Зарегистрироваться' }}
+    </button>
+
+    <a class="btn btn-link" routerLink="/login">Уже есть аккаунт</a>
+  </form>
+</main>

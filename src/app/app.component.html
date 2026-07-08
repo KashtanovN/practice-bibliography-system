@@ -1,0 +1,49 @@
+<nav class="nav gap-2 p-3 align-items-center border-bottom">
+  <a
+    class="btn btn-outline-primary rounded-pill px-3 py-1"
+    routerLink="/manual-source"
+    routerLinkActive="active"
+    [routerLinkActiveOptions]="{ exact: true }"
+  >
+    Создать ссылку
+  </a>
+
+  <a
+    class="btn btn-outline-secondary rounded-pill px-3 py-1"
+    routerLink="/import-source"
+    routerLinkActive="active"
+    [routerLinkActiveOptions]="{ exact: true }"
+  >
+    Импорт источника
+  </a>
+
+  <a
+    class="btn btn-outline-secondary rounded-pill px-3 py-1"
+    routerLink="/references"
+    routerLinkActive="active"
+  >
+    Мои ссылки
+  </a>
+
+  @if (auth.isAdmin) {
+    <a
+      class="btn btn-outline-secondary rounded-pill px-3 py-1"
+      routerLink="/admin/logs"
+      routerLinkActive="active"
+    >
+      Админ-панель
+    </a>
+  }
+
+  <span class="flex-grow-1"></span>
+
+  @if (auth.user$ | async; as user) {
+    <span class="text-muted small">{{ user.name }}</span>
+    <button class="btn btn-sm btn-outline-dark rounded-pill" type="button" (click)="logout()">Выйти</button>
+  } @else {
+    <a class="btn btn-sm btn-outline-dark rounded-pill" routerLink="/login" routerLinkActive="active">Войти</a>
+    <a class="btn btn-sm btn-dark rounded-pill" routerLink="/register" routerLinkActive="active">Регистрация</a>
+  }
+</nav>
+
+<router-outlet></router-outlet>
